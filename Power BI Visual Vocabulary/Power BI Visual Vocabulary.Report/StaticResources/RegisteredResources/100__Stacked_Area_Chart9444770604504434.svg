@@ -1,0 +1,8 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" _ngcontent-ng-c1462758587="" width="2048"  height="2048" ><defs><symbol id="stacked100AreaChart" width="100%" height="100%" viewBox="0 0 2048 2048">
+    <path class="OfficeIconColors_HighContrast" d="M1946 358v-51h-1741v-205h-103v1844h1844v-103h-1741v-647l507 505 682-644 552 551v-74-70-1106h0z"></path>
+    <path class="OfficeIconColors_m20 OfficeIconColors_HighContrast_Off" d="M1946 1904h-1802v-841l568 556 685-631 549 546 0 370z" fill="#FAFAFA"></path>
+    <path class="OfficeIconColors_m26 OfficeIconColors_HighContrast_Off" d="M1946 358v1176l-547-546-684 646-561-559v-717h569l659 0 252 0h312z" fill="#83BEEC"></path>
+    <path class="OfficeIconColors_m25 OfficeIconColors_HighContrast_Off" d="M1946 1464v144l-552-551-682 644-558-556v-144l559 558 683-645" fill="#0063B1"></path>
+    <path class="OfficeIconColors_m25 OfficeIconColors_HighContrast_Off" d="M1946 307h-1792v103h1792v-103z" fill="#0063B1"></path>
+    <path class="OfficeIconColors_m22 OfficeIconColors_HighContrast_Off" d="M205 1843h1741v103h-1844v-1844h103v1741z" fill="#3A3A38"></path>
+</symbol></defs><use _ngcontent-ng-c1462758587="" href="#stacked100AreaChart"></use></svg>

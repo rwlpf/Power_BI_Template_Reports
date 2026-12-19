@@ -1,0 +1,31 @@
+table 'Filled Map Data'
+	lineageTag: 3154425f-ddd5-4c90-91fe-edd22b0356f2
+
+	column State
+		dataType: string
+		lineageTag: f5cbc4ee-f4a5-46a9-a412-457c1f68ea94
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount'
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 913a3442-a204-49f1-acb2-518c1772623e
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Filled Map Data' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("XZRNb9swDIb/ipFzDk79kfg4NNiadUmGfbQoih4YW40JO2IgyU2zXz/RDkI5gE8PRYrvS8qvr5MvLezgAJPpJL+bxnE8eZv20DbM7hbCDP4jzXCeB7ABbcF6mqVXeg8tvpPRyKdni0wC1JKBivi2RUC1VqXDsnMcmF0DS9XCCYzyNJXmvvoaWPWlE6HfFJl9f2Eh9z34dETPEml5VUHNDaRzQW2LmpBVzGaSvdIVwqA4FkgnJllxJY9XByT1UWnXlc2Z9YgvP6hDeymZif41oGaNSREgc25BV3x3GlBroaw7q5zjCxcif41ljXvQTIPK6J215HoN4WFr+Tse2Zu0GAWoM0xzsWdN2g1NJ6Jwo3bmsiRZHNAPqG6WaaNO0QMcjrbGYZTxKPRdGavYqCIf8bX6xLIfVDbiL2QaHlSwERsyro7uwZCfY78C8U1sCc3gQiJubmvk8oXI3zat343+MWQif2vUntjYXBr8qbS25/YDLjsei+e/aqpUtLKX8SUS+U3duM08volJm8k18kfxDK1i6+ZZgD/7pZsFRf46qMcb96TMwU+PK8qzekL/UobGCzn6DH5Aeu96qYuAK+uiICUNQmhL0hY5Yy71n8908JX49yHeLtE6g6WL6D3yv4HusBuqXdLe/gM=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [State = _t, #"Sales Amount" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"State", type text}, {"Sales Amount", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

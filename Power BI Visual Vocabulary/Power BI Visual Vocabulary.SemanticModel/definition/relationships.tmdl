@@ -1,0 +1,21 @@
+relationship 48ca6759-1944-420e-8b91-2103330deb3f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_ea1c5ca2-c6c8-4272-a7e6-a328cbff3b08.Date
+
+relationship ec611d43-4e0f-f24b-0142-8931603efae4
+	fromColumn: 'Change Over Time Data'.Date
+	toColumn: Calendar.Date
+
+relationship 5c759e8b-d33e-c7c1-519f-56518c4d0e37
+	fromColumn: 'Part to Whole Data'.Date
+	toColumn: Calendar.Date
+
+relationship 40bbd50b-7ed1-945d-8345-d2e66ac61ff5
+	fromColumn: 'Correlation Data'.Month
+	toColumn: Calendar.Date
+
+relationship c5fafc53-b35e-c57d-f6c7-e9a62a7d3a28
+	fromColumn: 'Flow Data'.Month
+	toColumn: Calendar.Date
+

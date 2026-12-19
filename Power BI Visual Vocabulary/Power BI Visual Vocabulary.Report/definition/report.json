@@ -1,0 +1,241 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU10",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom45633116563154463.json",
+      "reportVersionAtImport": {
+        "visual": "2.1.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU10",
+          "path": "BaseThemes/CY25SU10.json",
+          "type": "BaseTheme"
+        },
+        {
+          "name": "usa.states.topo",
+          "path": "Shapemaps/usa.states.topo.json",
+          "type": "ShapeMap"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "100__Horizontal_Stacked_Column39163524720538456.svg",
+          "path": "100__Horizontal_Stacked_Column39163524720538456.svg",
+          "type": "Image"
+        },
+        {
+          "name": "100__Stacked_Area_Chart9444770604504434.svg",
+          "path": "100__Stacked_Area_Chart9444770604504434.svg",
+          "type": "Image"
+        },
+        {
+          "name": "100__Stacked_Column_Chart6006111000967773.svg",
+          "path": "100__Stacked_Column_Chart6006111000967773.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Area_Chart025165220947221956.svg",
+          "path": "Area_Chart025165220947221956.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Azure_Map9373907763569045.svg",
+          "path": "Azure_Map9373907763569045.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Column_Chart30545960330177735.svg",
+          "path": "Column_Chart30545960330177735.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Column_Chart7167762370316147.svg",
+          "path": "Column_Chart7167762370316147.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Custom45633116563154463.json",
+          "path": "Custom45633116563154463.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "Donut_Chart1381856594398585.svg",
+          "path": "Donut_Chart1381856594398585.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Filled_Map5092968051516251.svg",
+          "path": "Filled_Map5092968051516251.svg",
+          "type": "Image"
+        },
+        {
+          "name": "green_and_purple_gradient_back827694268587497.jpg",
+          "path": "green_and_purple_gradient_back827694268587497.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Horizontal_Column_Chart47167950739104303.svg",
+          "path": "Horizontal_Column_Chart47167950739104303.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Horizontal_Stacked_Column_Char6452527946709739.svg",
+          "path": "Horizontal_Stacked_Column_Char6452527946709739.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Line_+_Column_Chart03300541497249354.svg",
+          "path": "Line_+_Column_Chart03300541497249354.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Line_+_Column_Chart6918398502543056.svg",
+          "path": "Line_+_Column_Chart6918398502543056.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Line_Chart4354982122732617.svg",
+          "path": "Line_Chart4354982122732617.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Line_Chart7941840407830791.svg",
+          "path": "Line_Chart7941840407830791.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Pie_Chart26915102149229453.svg",
+          "path": "Pie_Chart26915102149229453.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Ribbon_Chart7681858070820726.svg",
+          "path": "Ribbon_Chart7681858070820726.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Scatter_Chart07882233110490144.svg",
+          "path": "Scatter_Chart07882233110490144.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Scatter_Chart5075512263182036.svg",
+          "path": "Scatter_Chart5075512263182036.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Stacked_Area_Chart11117177280097901.svg",
+          "path": "Stacked_Area_Chart11117177280097901.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Stacked_Column_+_Line_Chart32662230355138455.svg",
+          "path": "Stacked_Column_+_Line_Chart32662230355138455.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Stacked_Column_Chart2722369473672278.svg",
+          "path": "Stacked_Column_Chart2722369473672278.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Stacked_Column_Chart7396400834837875.svg",
+          "path": "Stacked_Column_Chart7396400834837875.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Table540001319994788.svg",
+          "path": "Table540001319994788.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Treemap010366187023240658.svg",
+          "path": "Treemap010366187023240658.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Treemap38625029794175825.svg",
+          "path": "Treemap38625029794175825.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Waterfall_Chart11162655549384815.svg",
+          "path": "Waterfall_Chart11162655549384815.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Waterfall_Chart8376356254481857.svg",
+          "path": "Waterfall_Chart8376356254481857.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

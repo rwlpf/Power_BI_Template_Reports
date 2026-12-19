@@ -1,0 +1,27 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Change Over Time Data","Calendar","Measures Table","Part to Whole Data","Correlation Data","Ranking Data","Flow Data","Filled Map Data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Change Over Time Data'
+ref table DateTableTemplate_4f9170ad-545e-4cae-9eaa-e7cd81c190cf
+ref table Calendar
+ref table LocalDateTable_ea1c5ca2-c6c8-4272-a7e6-a328cbff3b08
+ref table 'Measures Table'
+ref table 'Part to Whole Data'
+ref table 'Correlation Data'
+ref table 'Ranking Data'
+ref table 'Flow Data'
+ref table 'Filled Map Data'
+
+ref cultureInfo en-GB
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1acf0414eb2cc069e916",
+  "position": {
+    "x": 60,
+    "y": 282,
+    "z": 5000,
+    "height": 971.25,
+    "width": 2170,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Part to Whole",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

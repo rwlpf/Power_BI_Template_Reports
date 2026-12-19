@@ -1,0 +1,77 @@
+table Calendar
+	lineageTag: 925f2a92-d15c-4c67-98e2-3b9962e4313b
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 76f8c219-5765-4834-b522-880d148352f3
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 48ca6759-1944-420e-8b91-2103330deb3f
+			defaultHierarchy: LocalDateTable_ea1c5ca2-c6c8-4272-a7e6-a328cbff3b08.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 83e79bd2-4c2d-4687-85bc-edbd65c35d1d
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short Name'
+		dataType: string
+		lineageTag: 19c3d1ac-125b-4f08-8258-adee91c30345
+		summarizeBy: none
+		sourceColumn: Month Short Name
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: d6e2afa3-5042-428a-82b1-922b6633e798
+		summarizeBy: sum
+		sourceColumn: Week Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShortMonth-Year
+		dataType: string
+		lineageTag: 273f4058-538f-4776-8084-dccf78ccadd2
+		summarizeBy: none
+		sourceColumn: ShortMonth-Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2024, 1, 1),
+				    EndDate = #date(2025, 12, 31),
+				    NumberOfDays = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, NumberOfDays, #duration(1, 0, 0, 0)),
+				    CalendarTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+				    AddMonthNumber = Table.AddColumn(CalendarTable, "Month Number", each Date.Month([Date]), Int64.Type),
+				    AddMonthName = Table.AddColumn(AddMonthNumber, "Month Short Name", each Date.ToText([Date], "MMM")),
+				    AddWeekNumber = Table.AddColumn(AddMonthName, "Week Number", each Date.WeekOfYear([Date]), Int64.Type),
+				    AddShortMonthYear = Table.AddColumn(AddWeekNumber, "ShortMonth-Year", each Date.ToText([Date], "MMM-yy")),
+				    #"Changed Type" = Table.TransformColumnTypes(AddShortMonthYear,{{"Date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

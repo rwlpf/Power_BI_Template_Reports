@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "21cc5fd684010c6503ca",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 8000,
+    "height": 77.5,
+    "width": 1431.25,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "These visuals focus on ordering categories by size or importance, making it easy to identify top and bottom performers at a glance. They highlight relative position, contribution, and distribution, helping reveal which categories lead, which lag, and how performance is spread. This makes them well suited for prioritizing attention and comparing categories clearly.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Light",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Description'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "b6b93efbba12c48a959a"
+}

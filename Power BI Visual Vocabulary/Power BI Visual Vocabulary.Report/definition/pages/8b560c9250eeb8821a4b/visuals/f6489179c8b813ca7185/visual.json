@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f6489179c8b813ca7185",
+  "position": {
+    "x": 60,
+    "y": 282.5,
+    "z": 6000,
+    "height": 968.75,
+    "width": 2170,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Change Over Time",
+    "groupMode": "ScaleMode"
+  }
+}

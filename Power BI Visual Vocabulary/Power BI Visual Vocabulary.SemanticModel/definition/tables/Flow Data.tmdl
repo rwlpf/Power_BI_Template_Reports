@@ -1,0 +1,44 @@
+table 'Flow Data'
+	lineageTag: 40424667-57d0-41ac-a8e4-f394505de9f0
+
+	column Month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 05c9348b-5ccc-4947-bd83-8e0afc10de3c
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Product
+		dataType: string
+		lineageTag: 50f89102-f37a-42b5-83b4-d894d86f8206
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount'
+		dataType: int64
+		formatString: 0
+		lineageTag: 05b2af9a-e338-4564-bef0-d08e0532833b
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Flow Data' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fZWxbsQgEER/JXJNJNgFg8sYu09/uirpI0XJ/8cHNOxNRnLh4gneLsNyuy3iJb36cH2LW96/vz5/P35e3q5/LS55v9zdP8z+YIITxtTrX7IrjDkejLjImPP6D8WtEyPAORsfAc7iAmOa82ZqF+Cspi4BzpvTiVHgnMw6CpzV9EefndWb2hU4J9NDfXYWb/oTgXM060TgvJq6InAOfK/mvJq6InAOzk9MAs6r2xiz97NIjKn9LDJjjp75yJizZ37Oxgr7XBizdyYwpvbaE2OOnnm6zokyn4GzmmxkmGfPmNrnjzDm6JmPjGnO0dRe4B2MjBmzrjBm9Dkz5kAzswBnOxM2OOsos/f+bIypvXZhzOgz3evs93TqYfDA2WTMMmM+03UquBeWGXnOjBl9nvoT8DuojBl5FsaMbHjGNOdi6gLv4OU89xC8g9GbvdA7aGa4ZSp4Ty0z+qyMGdloZ3H/Aw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Month = _t, Product = _t, #"Sales Amount" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Month", type date}, {"Product", type text}, {"Sales Amount", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

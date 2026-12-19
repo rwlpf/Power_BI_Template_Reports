@@ -1,0 +1,65 @@
+table 'Correlation Data'
+	lineageTag: 660ed7df-ed07-41da-a720-736ac2611d23
+
+	column Month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b281ba1a-dd7e-4c21-9325-d812f5abcccf
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Marketing_Spend
+		dataType: double
+		lineageTag: 6ac19074-7f75-45df-90d8-7031149e0012
+		summarizeBy: sum
+		sourceColumn: Marketing_Spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue
+		dataType: double
+		lineageTag: 6916e5a7-b2af-42a9-b2a3-7deb095d2fb5
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Year
+		dataType: string
+		lineageTag: abc99c09-8bd4-4b5d-bd1b-0330bb4ac682
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leads
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ca2734a-24d8-4139-bbbf-37a6973832ad
+		summarizeBy: sum
+		sourceColumn: Leads
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Correlation Data' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\NicholasLea-Trengrou\OneDrive - Doccrs\Doccrs Analytics\VizNick\Visuals New\Power BI Visual Vocabulary\Correlation Data.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Revenue", type number}, {"Marketing_Spend", type number}, {"Month", type date}, {"Leads", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

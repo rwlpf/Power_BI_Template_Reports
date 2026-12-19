@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "570d2808507d1537e291",
+  "position": {
+    "x": 7.1054273576010019E-15,
+    "y": 0,
+    "z": 10000,
+    "height": 78.571428571428569,
+    "width": 1620,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "These visuals focus on showing data in a geographic context, making it easy to identify regional patterns, hotspots, and distribution differences. Filled maps highlight variations across defined areas like states, while bubble and heat maps emphasize specific locations, intensity, and magnitude. Together, they reveal where activity is concentrated and how it varies across regions.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI Light",
+                      "fontSize": "14pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Description'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "cd3e24b523e026d041e6"
+}

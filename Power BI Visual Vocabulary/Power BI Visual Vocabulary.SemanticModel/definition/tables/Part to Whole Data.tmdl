@@ -1,0 +1,56 @@
+table 'Part to Whole Data'
+	lineageTag: c5083d77-3e93-4e5b-8360-9094238e7a85
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9fa23d8-7cb0-49a6-88c1-8dc52ab7d8e6
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Product
+		dataType: string
+		lineageTag: 8fe0d83d-c8b0-49f5-8796-63edabfb78bf
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue_2025
+		dataType: double
+		lineageTag: 8305faee-e385-4cd7-aba6-d53cb84d0d16
+		summarizeBy: sum
+		sourceColumn: Revenue_2025
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Revenue_2024
+		dataType: double
+		lineageTag: e872b20c-2e6f-4c11-ad31-64e387dad52d
+		summarizeBy: sum
+		sourceColumn: Revenue_2024
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Part to Whole Data' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\NicholasLea-Trengrou\OneDrive - Doccrs\Doccrs Analytics\VizNick\Visuals New\Power BI Visual Vocabulary\Part to Whole Data.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Product", type text}, {"Revenue_2025", type number}, {"Revenue_2024", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

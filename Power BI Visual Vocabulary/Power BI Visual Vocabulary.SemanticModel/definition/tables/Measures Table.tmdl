@@ -1,0 +1,65 @@
+table 'Measures Table'
+	lineageTag: 316e7760-6333-47ce-bc62-39909dcfc141
+
+	measure 'Sum of Revenue 2025 (Change over time)' = SUM('Change Over Time Data'[Revenue_2025])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 230cd45f-4c35-496d-9dde-0af9585df101
+
+	measure 'Sum of Revenue 2024 (Change over time)' = SUM('Change Over Time Data'[Revenue_2024])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: bcddd88b-5539-4cd0-9673-7f1fb2919c07
+
+	measure 'Sum of Revenue 2024 (Part to Whole)' = SUM('Part to Whole Data'[Revenue_2024])
+		lineageTag: 05172a45-9869-4a3d-bd3e-8581f091109b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sum of Revenue 2025 (Part to Whole)' = SUM('Part to Whole Data'[Revenue_2025])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: efddddfa-7fbe-49de-9afb-87fafe29a742
+
+	measure 'MoM Revenue Variance' = ```
+			
+			VAR CurrentMonthRevenue =
+			    SUM('Part to Whole Data'[Revenue_2025])
+			VAR PreviousMonthRevenue =
+			    CALCULATE(
+			        SUM('Part to Whole Data'[Revenue_2025]),
+			        DATEADD('Calendar'[Date], -1, MONTH)
+			    )
+			RETURN
+			    CurrentMonthRevenue - PreviousMonthRevenue
+			
+			```
+		lineageTag: 5febda1c-d21e-473a-af17-392833fa2983
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sum Marketing Spend' = SUM('Correlation Data'[Marketing_Spend])
+		lineageTag: 3f8790c2-78f5-4403-b74e-871223339e23
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sum Revenue' = SUM('Correlation Data'[Revenue])
+		lineageTag: 061fbd86-329b-4a83-a7e8-03836c39dfcd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sum Sales' = SUM('Ranking Data'[Sales])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 8e316226-9426-4fc0-b9a4-04e9fc6d8307
+
+	partition 'Measures Table' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
